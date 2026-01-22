@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abfüllen & Verschliessen für Hofläden</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Prata&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.5;
+            color: #1a1a1a;
+            background: #ffffff;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* NAV */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            transition: box-shadow 0.3s;
+        }
+        
+        .nav.scrolled {
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+        
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 18px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-logo {
+            font-size: 18px;
+            color: #1a1a1a;
+            font-family: 'Prata', serif;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .nav-logo::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #1a1a1a;
+        }
+        
+        .nav-logo .dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            background: #e74c3c;
+            border-radius: 50%;
+            margin-left: -3px;
+            position: relative;
+            top: -4px;
+            vertical-align: top;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+        
+        .nav-link {
+            font-size: 14px;
+            color: #1a1a1a;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 4px;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #1a1a1a;
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            opacity: 0.6;
+        }
+        
+        .nav-link.active {
+            font-weight: 600;
+        }
+        
+        .nav-link.active::after {
+            transform: scaleX(1);
+        }
+        
+        /* HERO */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 110px 50px 70px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8f8f8 100%);
+        }
+        
+        .hero-content {
+            max-width: 850px;
+        }
+        
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 25px;
+            color: #1a1a1a;
+        }
+        
+        .hero .subtitle {
+            font-size: 18px;
+            font-weight: 400;
+            color: #666666;
+            margin-bottom: 40px;
+            line-height: 1.5;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-cta {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #1a1a1a;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: transform 0.3s;
+        }
+        
+        .hero-cta:hover {
+            transform: scale(1.05);
+        }
+        
+        /* SECTIONS */
+        .section {
+            padding: 80px 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            letter-spacing: -0.03em;
+            color: #1a1a1a;
+            line-height: 1.15;
+        }
+        
+        .section-subtitle {
+            font-size: 17px;
+            color: #666666;
+            max-width: 620px;
+            margin: 0 auto;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+        
+        /* FEATURE GRID */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 45px;
+        }
+        
+        .feature {
+            text-align: center;
+        }
+        
+        .feature-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+        
+        .feature h3 {
+            font-size: 19px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            color: #1a1a1a;
+        }
+        
+        .feature p {
+            font-size: 15px;
+            color: #666666;
+            line-height: 1.5;
+        }
+        
+        /* MACHINES GRID */
+        .machines-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 50px;
+        }
+        
+        .machine-card {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .machine-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .machine-image {
+            aspect-ratio: 4/5;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999999;
+            font-size: 15px;
+            margin-bottom: 22px;
+            overflow: hidden;
+        }
+        
+        .machine-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .machine-card:hover .machine-image img {
+            transform: scale(1.05);
+        }
+        
+        .machine-card h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #1a1a1a;
+            letter-spacing: -0.02em;
+        }
+        
+        .machine-card .model {
+            font-size: 11px;
+            color: #999999;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: block;
+        }
+        
+        .machine-card p {
+            font-size: 14px;
+            color: #666666;
+            line-height: 1.5;
+        }
+        
+        /* VIDEO SECTION */
+        .video-section {
+            padding: 80px 50px;
+            background: #f8f8f8;
+        }
+        
+        .video-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .video-inner h2 {
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 45px;
+            color: #1a1a1a;
+            letter-spacing: -0.02em;
+        }
+        
+        .video-wrapper {
+            aspect-ratio: 16/9;
+            background: #e5e5e5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999999;
+            font-size: 15px;
+        }
+        
+        /* FORM SECTION */
+        .form-section {
+            padding: 80px 50px;
+            background: white;
+        }
+        
+        .form-container {
+            max-width: 550px;
+            margin: 0 auto;
+        }
+        
+        .form-title {
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 45px;
+            text-align: center;
+            color: #1a1a1a;
+            letter-spacing: -0.02em;
+        }
+        
+        .form-group {
+            margin-bottom: 22px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 9px;
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+        
+        .form-group label .required {
+            color: #e74c3c;
+            margin-left: 3px;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #d5d5d5;
+            border-radius: 0;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            background: white;
+            transition: border 0.3s;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1a1a1a;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .privacy {
+            margin: 30px 0;
+            padding: 16px;
+            background: #f8f8f8;
+            font-size: 12px;
+            color: #666666;
+            display: flex;
+            gap: 10px;
+            line-height: 1.5;
+        }
+        
+        .privacy a {
+            color: #1a1a1a;
+            text-decoration: underline;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .submit-btn:hover {
+            transform: scale(1.02);
+        }
+        
+        /* FOOTER */
+        .footer {
+            padding: 70px 50px 45px;
+            background: #f8f8f8;
+            border-top: 1px solid #e5e5e5;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+        }
+        
+        .footer h3 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .footer .brand {
+            font-family: 'Prata', serif;
+            font-size: 18px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+        
+        .footer .brand::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: calc(100% - 40px);
+            height: 1px;
+            background: #1a1a1a;
+        }
+        
+        .footer .brand .dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            background: #e74c3c;
+            border-radius: 50%;
+            margin-left: -3px;
+            position: relative;
+            top: -4px;
+            vertical-align: top;
+        }
+        
+        .footer .brand .light {
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            font-size: 15px;
+        }
+        
+        .footer-info p {
+            font-size: 13px;
+            color: #666666;
+            line-height: 1.7;
+        }
+        
+        .footer-links a {
+            display: block;
+            font-size: 13px;
+            color: #666666;
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #1a1a1a;
+        }
+        
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 45px auto 0;
+            padding-top: 30px;
+            border-top: 1px solid #e5e5e5;
+            text-align: center;
+            font-size: 12px;
+            color: #999999;
+        }
+        
+        /* ANIMATIONS */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 44px; }
+            .section-title { font-size: 32px; }
+            .feature-grid { grid-template-columns: 1fr; gap: 35px; }
+            .machines-grid { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; gap: 35px; }
+            .nav-menu { gap: 18px; font-size: 13px; }
+            .nav-content { padding: 16px 25px; }
+            .section { padding: 55px 25px; }
+            .hero { padding: 100px 25px 55px; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAV -->
+    <nav class="nav" id="nav">
+        <div class="nav-content">
+            <div class="nav-logo">Brugbell<span class="dot"></span> Edelweiss</div>
+            <div class="nav-menu">
+                <a class="nav-link" data-section="problem" onclick="scrollToSection('problem')">Kennen Sie das?</a>
+                <a class="nav-link" data-section="solutions" onclick="scrollToSection('solutions')">Lösungen</a>
+                <a class="nav-link" data-section="kontakt" onclick="scrollToSection('kontakt')">Offerte</a>
+                <a class="nav-link" data-section="contact" onclick="scrollToSection('contact')">Kontakt</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Vom Topf ins Glas</h1>
+            <p class="subtitle">Halbautomatische Abfülltechnik für Hofläden und kleine Manufakturen in der Deutschschweiz</p>
+            <a href="#kontakt" class="hero-cta" onclick="scrollToSection('kontakt'); return false;">Offerte anfragen</a>
+        </div>
+    </section>
+    
+    <!-- PROBLEM -->
+    <section class="section" id="problem">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Kennen Sie das?</h2>
+            <p class="section-subtitle">Ihre Produkte sind erstklassig. Konfitüren, Syrup, Saucen, Nüsse... Doch die Verarbeitung von Hand ist der Engpass.</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature fade-in">
+                <div class="feature-icon">⚠</div>
+                <h3>Abfüll-Stress</h3>
+                <p>Kelle und Trichter sind ungenau. Es kleckert, kostet Zeit.</p>
+            </div>
+            <div class="feature fade-in">
+                <div class="feature-icon">✋</div>
+                <h3>Belastung</h3>
+                <p>Hunderte Gläser von Hand zudrehen. Ihre Handgelenke leiden.</p>
+            </div>
+            <div class="feature fade-in">
+                <div class="feature-icon">⚡</div>
+                <h3>Risiko</h3>
+                <p>Handverschluss ist nie gleich fest. Wenn der Deckel im Wasserbad nicht hält, war alles umsonst.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- SOLUTIONS -->
+    <section class="section" id="solutions">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Drei Lösungen für Ihren Prozess</h2>
+            <p class="section-subtitle">Jede Maschine passt sich problemlos an verschiedene Glashöhen, Deckelgrössen und Produkttypen an – einfacher Formatwechsel ohne Werkzeug.</p>
+        </div>
+        <div class="machines-grid">
+            <div class="machine-card fade-in">
+                <div class="machine-image">DS1 Bild Platzhalter</div>
+                <h3>Dosierer</h3>
+                <span class="model">Edelweiss DS1</span>
+                <p>Kolbendosierer für Saucen, Konfitüren und flüssige Produkte. Einstellbares Volumen und schneller Wechsel zwischen 250ml bis 1000ml Gläsern.</p>
+            </div>
+            <div class="machine-card fade-in">
+                <div class="machine-image">S1 Bild Platzhalter</div>
+                <h3>Verschliesser</h3>
+                <span class="model">Edelweiss S1</span>
+                <p>Passt sich an alle TO-Deckel (TO38 bis TO110) und Glashöhen von 40mm bis 260mm an. Gleiches Drehmoment, garantiertes Plopp.</p>
+            </div>
+            <div class="machine-card fade-in">
+                <div class="machine-image">V1 Bild Platzhalter</div>
+                <h3>Vakuum-Verschliesser</h3>
+                <span class="model">Edelweiss V1</span>
+                <p>Verschliessen unter Vakuum: Hält Trockenes knackig und frisch. Blitzschneller, werkzeugloser Formatwechsel für verschiedene Glasgrössen.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- VIDEO -->
+    <section class="video-section fade-in">
+        <div class="video-inner">
+            <h2>Sehen Sie die Maschinen in Aktion</h2>
+            <div class="video-wrapper">
+                Video Platzhalter – YouTube/Vimeo einbetten
+            </div>
+        </div>
+    </section>
+    
+    <!-- FORM -->
+    <section class="form-section" id="kontakt">
+        <div class="form-container">
+            <h2 class="form-title fade-in">Kostenlose Bedarfsanalyse</h2>
+            <form id="contactForm">
+                <div class="form-row">
+                    <div class="form-group fade-in">
+                        <label>Name</label>
+                        <input type="text" name="name" placeholder="Ihr Name">
+                    </div>
+                    
+                    <div class="form-group fade-in">
+                        <label>Betrieb</label>
+                        <input type="text" name="business" placeholder="Hofladen/Manufaktur">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group fade-in">
+                        <label>E-Mail <span class="required">*</span></label>
+                        <input type="email" name="email" placeholder="ihre@email.ch" required>
+                    </div>
+                    
+                    <div class="form-group fade-in">
+                        <label>Telefon</label>
+                        <input type="tel" name="phone" placeholder="+41 79 123 45 67">
+                    </div>
+                </div>
+                
+                <div class="form-group fade-in">
+                    <label>Nachricht</label>
+                    <textarea name="message" placeholder="Welche Produkte stellen Sie her? Wie viele Gläser pro Monat/Saison?"></textarea>
+                </div>
+                
+                <div class="privacy fade-in">
+                    <input type="checkbox" name="privacy" required>
+                    <span>Ich akzeptiere die <a href="/datenschutz">Datenschutzerklärung</a>. Meine Daten werden ausschliesslich zur Bearbeitung verwendet.</span>
+                </div>
+                
+                <button type="submit" class="submit-btn fade-in">Offerte anfordern</button>
+            </form>
+        </div>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="brand">Brugbell<span class="dot"></span> <span class="light">GmbH</span></div>
+                <p>Bahnhofstrasse 3a<br>5616 Meisterschwanden<br>Schweiz</p>
+                <p style="margin-top: 16px;">+41 78 659 30 16<br>info@brugbell.com</p>
+            </div>
+            <div class="footer-links">
+                <h3>Navigation</h3>
+                <a onclick="scrollToSection('problem')">Kennen Sie das?</a>
+                <a onclick="scrollToSection('solutions')">Lösungen</a>
+                <a onclick="scrollToSection('kontakt')">Offerte</a>
+            </div>
+            <div class="footer-links">
+                <h3>Rechtliches</h3>
+                <a href="/datenschutz">Datenschutz</a>
+                <a href="/impressum">Impressum</a>
+                <a href="/agb">AGB</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 Brugbell GmbH. Alle Rechte vorbehalten.
+        </div>
+    </footer>
+    
+    <script>
+    // Nav scroll effect
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('nav');
+        if (window.scrollY > 50) {
+            nav.classList.add('scrolled');
+        } else {
+            nav.classList.remove('scrolled');
+        }
+        
+        // Highlight active section
+        highlightActiveSection();
+    });
+    
+    // Highlight active section based on scroll position
+    function highlightActiveSection() {
+        const sections = ['problem', 'solutions', 'kontakt', 'contact'];
+        const navHeight = document.querySelector('.nav').offsetHeight;
+        let currentSection = '';
+        
+        sections.forEach(sectionId => {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                const sectionTop = section.offsetTop - navHeight - 100;
+                const sectionBottom = sectionTop + section.offsetHeight;
+                
+                if (window.scrollY >= sectionTop && window.scrollY < sectionBottom) {
+                    currentSection = sectionId;
+                }
+            }
+        });
+        
+        // Update active state on nav links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('data-section') === currentSection) {
+                link.classList.add('active');
+            }
+        });
+    }
+    
+    // Smooth scroll
+    function scrollToSection(sectionId) {
+        const section = document.getElementById(sectionId);
+        if (section) {
+            const navHeight = document.querySelector('.nav').offsetHeight;
+            const sectionTop = section.offsetTop - navHeight - 20;
+            window.scrollTo({ top: sectionTop, behavior: 'smooth' });
+        }
+    }
+    
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.15 });
+    
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    
+    // Form submission
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (!document.querySelector('input[name="privacy"]').checked) {
+            alert('Bitte akzeptieren Sie die Datenschutzerklärung.');
+            return;
+        }
+        const formData = new FormData(e.target);
+        const data = {};
+        formData.forEach((value, key) => { if (key !== 'privacy') data[key] = value; });
+        
+        const body = `Name: ${data.name || 'Nicht angegeben'}\nBetrieb: ${data.business || 'Nicht angegeben'}\nE-Mail: ${data.email}\nTelefon: ${data.phone || 'Nicht angegeben'}\n\nNachricht:\n${data.message || 'Keine Nachricht'}`;
+        
+        window.location.href = 'mailto:info@brugbell.com?subject=Anfrage Brugbell Edelweiss&body=' + encodeURIComponent(body);
+    });
+    
+    // Initial highlight on page load
+    highlightActiveSection();
+    </script>
+</body>
+</html>
